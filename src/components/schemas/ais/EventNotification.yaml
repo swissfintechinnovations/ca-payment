@@ -31,5 +31,5 @@ properties:
   creationDateTime:
     type: string
     format: date-time
-    description: Timestamp of the creation of the event notification.
-    example: 2022-10-26T07:58:30.996+0100
+    description: Timestamp of the creation of the event notification. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
+    example: '2022-10-26T07:58:30.996+01:00'

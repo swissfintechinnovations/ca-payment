@@ -30,7 +30,6 @@ tags:
   - name: event notification aggregated polling
     description: |
       Aggregated polling operations in the context of Service User authentication, used for catch-up retrieval of event notifications.
-      Consists of an optional search step to identify subscriptions with pending events, followed by retrieval of the actual notifications.
 security:
   - OAuth2:
       - read
@@ -813,7 +812,7 @@ paths:
           headers:
             X-Correlation-ID:
               $ref: ./components/headers/X-Correlation-ID.yaml
-            X-nextCursor:
+            X-Next-Cursor:
               $ref: ./components/headers/X-Next-Cursor.yaml
           content:
             application/json:

@@ -55,7 +55,6 @@ tags:
   - name: event notification aggregated polling
     description: |
       Aggregated polling operations in the context of Service User authentication, used for catch-up retrieval of event notifications.
-      Consists of an optional search step to identify subscriptions with pending events, followed by retrieval of the actual notifications.
 security:
   - OAuth2:
       - read
@@ -1072,6 +1071,8 @@ paths:
           $ref: '#/components/responses/standard500'
         '501':
           $ref: '#/components/responses/standard501'
+        '502':
+          $ref: '#/components/responses/standard502'
         '503':
           $ref: '#/components/responses/standard503'
         '504':
@@ -1287,7 +1288,7 @@ paths:
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/X-Correlation-ID'
-            X-nextCursor:
+            X-Next-Cursor:
               $ref: '#/components/headers/X-Next-Cursor'
           content:
             application/json:
@@ -1561,12 +1562,12 @@ components:
           description: |
             The resourceLink is an absolute or relative URL reference to the specific resource or object that triggered the webhook event.
             This link provides immediate access to the full details of the affected item in the source system.
-          example: /consents
+          example: /accounts
         creationDateTime:
           type: string
           format: date-time
-          description: Timestamp of the creation of the event notification.
-          example: 2022-10-26T07:58:30.996+0100
+          description: Timestamp of the creation of the event notification. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
+          example: '2022-10-26T07:58:30.996+01:00'
         version:
           type: string
           description: Version of the notification schema.
@@ -1582,6 +1583,13 @@ components:
           description: List of event types subject to subscription.
           items:
             $ref: '#/components/schemas/EventType'
+        callbackUrl:
+          type: string
+          format: uri
+          description: |
+            URL of the Service User endpoint to which the Service Provider pushes the event notifications.
+            Depending on the setup, the target URL can also be defined outside of this API, in which case this field is not used.
+          example: https://service-user.example.com/notifications
         id:
           type: string
           description: Unique and unambiguous identification (i.e. UUID) of the event subscription.
@@ -2624,18 +2632,18 @@ components:
       in: path
       name: eventSubscriptionId
       description: |
-        Unique identification as assigned by the API exposing party to uniquely identify the callback URL resource.
+        Unique identification as assigned by the API exposing party to uniquely identify the event subscription resource.
       required: true
       schema:
         type: string
         minLength: 1
         maxLength: 36
-        example: 7c5f40fc-1b29-4263-a2dd-e127a22a947
+        example: 7c5f40fc-1b29-4263-a2dd-e127a22a947f
     from_event_date_time:
       in: query
       name: from_event_date_time
       description: |
-        Returns only events from this timestamp onwards.
+        Returns only events from this timestamp onwards. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
       schema:
         type: string
         format: date-time
