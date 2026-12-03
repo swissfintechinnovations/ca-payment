@@ -396,8 +396,8 @@ paths:
     get:
       tags:
         - iso20022
-      summary: Get a ISO20022 XML camt.053 document
-      description: Get a ISO20022 XML camt.053 document.
+      summary: Get an ISO20022 XML camt.053 document
+      description: Get an ISO20022 XML camt.053 document.
       operationId: getIso20022AccountStatement
       parameters:
         - $ref: '#/components/parameters/report_id'
@@ -507,8 +507,8 @@ paths:
     get:
       tags:
         - iso20022
-      summary: Get a ISO20022 XML camt.052 document
-      description: Get a ISO20022 XML camt.052 document.
+      summary: Get an ISO20022 XML camt.052 document
+      description: Get an ISO20022 XML camt.052 document.
       operationId: getIso20022AccountReport
       parameters:
         - $ref: '#/components/parameters/report_id'
@@ -1139,7 +1139,7 @@ components:
           maxLength: 35
           description: |
             Unique booking (transaction) reference assigned by the financial institution. Corresponds to the attribute _TxDtls ⇾ Refs ⇾ AcctSvcrRef_ in SPS/ISO-20022.
-            This       reference identifies the individual transaction within an entry and must not be used as `entryId` in the
+            This reference identifies the individual transaction within an entry and must not be used as `entryId` in the
             `/accounts/{accountId}/transactions/{entryId}` endpoint.
           example: 12345ABC6789
         amount:
@@ -1897,7 +1897,7 @@ components:
     agent:
       in: header
       name: User-Agent
-      description: Name and version of the of the Service User software.
+      description: Name and version of the Service User software.
       required: true
       schema:
         type: string

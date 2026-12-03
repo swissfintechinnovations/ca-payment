@@ -16,7 +16,7 @@ info:
 
     Submission status is reported on group level for the overall submission and on instruction level for individual payments.
     The applicable status values, report levels and possible status sequences are defined in the SPS Implementation Guidelines for
-    Status Report, in particular Annex B (Status sequences of pain.002).
+    Status Report, in particular Annex A (Status sequences of pain.002).
 
     This specification uses schema definitions from the Common Data Model v1.2.1.
   termsOfService: Tbd
@@ -778,8 +778,8 @@ paths:
     post:
       tags:
         - iso20022
-      summary: Submit a ISO20022 XML payment instruction (pain.001)
-      description: Submit a ISO20022 XML payment instruction (pain.001) according to the ISO20022 specification.
+      summary: Submit an ISO20022 XML payment instruction (pain.001)
+      description: Submit an ISO20022 XML payment instruction (pain.001) according to the ISO20022 specification.
       operationId: submitIso20022PaymentInstruction
       parameters:
         - $ref: ./components/parameters/header/authorization.yaml
@@ -833,7 +833,7 @@ paths:
     get:
       tags:
         - iso20022
-      summary: Get a ISO20022 XML payment instruction (pain.001)
+      summary: Get an ISO20022 XML payment instruction (pain.001)
       description: Get a specific ISO20022 XML payment instruction (pain.001).
       operationId: getIso20022PaymentInstruction
       parameters:
@@ -879,7 +879,7 @@ paths:
     delete:
       tags:
         - iso20022
-      summary: Delete a ISO20022 XML payment instruction (pain.001)
+      summary: Delete an ISO20022 XML payment instruction (pain.001)
       description: Delete a specific ISO20022 XML payment instruction (pain.001).
       operationId: deleteIso20022PaymentInstruction
       parameters:

@@ -403,8 +403,8 @@ paths:
     get:
       tags:
         - iso20022
-      summary: Get a ISO20022 XML camt.053 document
-      description: Get a ISO20022 XML camt.053 document.
+      summary: Get an ISO20022 XML camt.053 document
+      description: Get an ISO20022 XML camt.053 document.
       operationId: getIso20022AccountStatement
       parameters:
         - $ref: ./components/parameters/path/report_id.yaml
@@ -514,8 +514,8 @@ paths:
     get:
       tags:
         - iso20022
-      summary: Get a ISO20022 XML camt.052 document
-      description: Get a ISO20022 XML camt.052 document.
+      summary: Get an ISO20022 XML camt.052 document
+      description: Get an ISO20022 XML camt.052 document.
       operationId: getIso20022AccountReport
       parameters:
         - $ref: ./components/parameters/path/report_id.yaml
