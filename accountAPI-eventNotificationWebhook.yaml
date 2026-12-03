@@ -54,6 +54,8 @@ paths:
           $ref: '#/components/responses/standard500'
         '501':
           $ref: '#/components/responses/standard501'
+        '502':
+          $ref: '#/components/responses/standard502'
         '503':
           $ref: '#/components/responses/standard503'
         '504':
@@ -138,8 +140,8 @@ components:
         creationDateTime:
           type: string
           format: date-time
-          description: Timestamp of the creation of the event notification.
-          example: 2022-10-26T07:58:30.996+0100
+          description: Timestamp of the creation of the event notification. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
+          example: '2022-10-26T07:58:30.996+01:00'
         version:
           type: string
           description: Version of the notification schema.
@@ -266,6 +268,17 @@ components:
         title: Target endpoint is not implemented
         detail: This endpoint is not implemented
         instance: path/to/corresponding/resource
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/CommonErrorResponse'
+    standard502:
+      headers:
+        Content-Language:
+          $ref: '#/components/headers/Content-Language'
+        X-Correlation-ID:
+          $ref: '#/components/headers/X-Correlation-ID'
+      description: Bad Gateway - The server received an invalid response from the upstream server.
       content:
         application/problem+json:
           schema:
