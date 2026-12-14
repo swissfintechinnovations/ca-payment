@@ -1,5 +1,5 @@
 title: Payment ISR Detail
-description: Details of a ISR payment.
+description: Details of an ISR payment.
 type: object
 required:
   - remittanceReference

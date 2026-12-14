@@ -15,7 +15,7 @@ properties:
       - ACTC (accepted technical validation)
       - ACWC (accepted with change)
       - PART (partially accepted)
-      - PNDG (pending)
+      - PDNG (pending)
       - RCVD (received)
       - RJCT (rejected)
     enum:
@@ -26,12 +26,12 @@ properties:
       - ACTC
       - ACWC
       - PART
-      - PNDG
+      - PDNG
       - RCVD
       - RJCT
     example: PART
   messageId:
-    description: The unique identifier of the payment instruction message.
+    # description: The unique identifier of the payment instruction message.
     $ref: ./MessageId.yaml
   transactions:
     type: array
