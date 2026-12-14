@@ -16,7 +16,8 @@ properties:
       $ref: ./EventType.yaml
   callbackUrl:
     type: string
+    format: uri
     description: |
-      Endpoint provided by the client (subscriber) where the server (publisher)
-      can send asynchronous event notifications.
-    example: https://ttp.com/API/notifications/
+      URL of the Service User endpoint to which the Service Provider pushes the event notifications.
+      Depending on the setup, the target URL can also be defined outside of this API, in which case this field is not used.
+    example: https://service-user.example.com/notifications

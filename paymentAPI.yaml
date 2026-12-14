@@ -16,7 +16,7 @@ info:
 
     Submission status is reported on group level for the overall submission and on instruction level for individual payments.
     The applicable status values, report levels and possible status sequences are defined in the SPS Implementation Guidelines for
-    Status Report, in particular Annex B (Status sequences of pain.002).
+    Status Report, in particular Annex A (Status sequences of pain.002).
 
     This specification uses schema definitions from the Common Data Model v1.2.1.
   termsOfService: Tbd
@@ -55,7 +55,6 @@ tags:
   - name: event notification aggregated polling
     description: |
       Aggregated polling operations in the context of Service User authentication, used for catch-up retrieval of event notifications.
-      Consists of an optional search step to identify subscriptions with pending events, followed by retrieval of the actual notifications.
 security:
   - OAuth2:
       - read
@@ -144,8 +143,6 @@ paths:
         '201':
           description: Standing order created.
           headers:
-            Location:
-              $ref: '#/components/headers/Location'
             X-Correlation-ID:
               $ref: '#/components/headers/X-Correlation-ID'
           content:
@@ -396,8 +393,6 @@ paths:
         '201':
           description: Payment request created.
           headers:
-            Location:
-              $ref: '#/components/headers/Location'
             X-Correlation-ID:
               $ref: '#/components/headers/X-Correlation-ID'
           content:
@@ -605,8 +600,6 @@ paths:
         '201':
           description: Single payment request created.
           headers:
-            Location:
-              $ref: '#/components/headers/Location'
             X-Correlation-ID:
               $ref: '#/components/headers/X-Correlation-ID'
           content:
@@ -778,8 +771,8 @@ paths:
     post:
       tags:
         - iso20022
-      summary: Submit a ISO20022 XML payment instruction (pain.001)
-      description: Submit a ISO20022 XML payment instruction (pain.001) according to the ISO20022 specification.
+      summary: Submit an ISO20022 XML payment instruction (pain.001)
+      description: Submit an ISO20022 XML payment instruction (pain.001) according to the ISO20022 specification.
       operationId: submitIso20022PaymentInstruction
       parameters:
         - $ref: '#/components/parameters/authorization'
@@ -801,8 +794,6 @@ paths:
         '201':
           description: Payment instruction created.
           headers:
-            Location:
-              $ref: '#/components/headers/Location'
             X-Correlation-ID:
               $ref: '#/components/headers/X-Correlation-ID'
           content:
@@ -833,7 +824,7 @@ paths:
     get:
       tags:
         - iso20022
-      summary: Get a ISO20022 XML payment instruction (pain.001)
+      summary: Get an ISO20022 XML payment instruction (pain.001)
       description: Get a specific ISO20022 XML payment instruction (pain.001).
       operationId: getIso20022PaymentInstruction
       parameters:
@@ -879,7 +870,7 @@ paths:
     delete:
       tags:
         - iso20022
-      summary: Delete a ISO20022 XML payment instruction (pain.001)
+      summary: Delete an ISO20022 XML payment instruction (pain.001)
       description: Delete a specific ISO20022 XML payment instruction (pain.001).
       operationId: deleteIso20022PaymentInstruction
       parameters:
@@ -1072,6 +1063,8 @@ paths:
           $ref: '#/components/responses/standard500'
         '501':
           $ref: '#/components/responses/standard501'
+        '502':
+          $ref: '#/components/responses/standard502'
         '503':
           $ref: '#/components/responses/standard503'
         '504':
@@ -1287,7 +1280,7 @@ paths:
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/X-Correlation-ID'
-            X-nextCursor:
+            X-Next-Cursor:
               $ref: '#/components/headers/X-Next-Cursor'
           content:
             application/json:
@@ -1561,12 +1554,12 @@ components:
           description: |
             The resourceLink is an absolute or relative URL reference to the specific resource or object that triggered the webhook event.
             This link provides immediate access to the full details of the affected item in the source system.
-          example: /consents
+          example: /accounts
         creationDateTime:
           type: string
           format: date-time
-          description: Timestamp of the creation of the event notification.
-          example: 2022-10-26T07:58:30.996+0100
+          description: Timestamp of the creation of the event notification. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
+          example: '2022-10-26T07:58:30.996+01:00'
         version:
           type: string
           description: Version of the notification schema.
@@ -1582,6 +1575,13 @@ components:
           description: List of event types subject to subscription.
           items:
             $ref: '#/components/schemas/EventType'
+        callbackUrl:
+          type: string
+          format: uri
+          description: |
+            URL of the Service User endpoint to which the Service Provider pushes the event notifications.
+            Depending on the setup, the target URL can also be defined outside of this API, in which case this field is not used.
+          example: https://service-user.example.com/notifications
         id:
           type: string
           description: Unique and unambiguous identification (i.e. UUID) of the event subscription.
@@ -1661,7 +1661,8 @@ components:
       title: Payment Booking Instruction
       description: |
         Combined booking and advice instruction for the payment submission. Encodes the SPS attributes batch booking (PmtInf ⇾ BtchBookg),
-        category purpose code (PmtInf ⇾ CtgyPurp ⇾ Cd, e.g. SALA for confidential salary payments) and advice steering (NOA, CND, CWD, SIA).
+        category purpose code (PmtInf ⇾ PmtTpInf ⇾ CtgyPurp ⇾ Cd, e.g. SALA for confidential salary payments) and advice steering
+        (PmtInf ⇾ DbtrAcct ⇾ Tp ⇾ Prtry, e.g. NOA, CND, CWD, SIA).
       type: string
       enum:
         - SINGLEBOOKING_SIA
@@ -1899,7 +1900,7 @@ components:
           example: currency USD not allowed for payment type IBAN
     PaymentIsrDetail:
       title: Payment ISR Detail
-      description: Details of a ISR payment.
+      description: Details of an ISR payment.
       type: object
       required:
         - remittanceReference
@@ -2101,6 +2102,8 @@ components:
       title: Payment Submission Response (200)
       description: The payment submission response object.
       type: object
+      required:
+        - submissionId
       properties:
         submissionId:
           $ref: '#/components/schemas/SubmissionId'
@@ -2122,7 +2125,7 @@ components:
             - ACTC (accepted technical validation)
             - ACWC (accepted with change)
             - PART (partially accepted)
-            - PNDG (pending)
+            - PDNG (pending)
             - RCVD (received)
             - RJCT (rejected)
           enum:
@@ -2133,12 +2136,11 @@ components:
             - ACTC
             - ACWC
             - PART
-            - PNDG
+            - PDNG
             - RCVD
             - RJCT
           example: PART
         messageId:
-          description: The unique identifier of the payment instruction message.
           $ref: '#/components/schemas/MessageId'
         transactions:
           type: array
@@ -2204,6 +2206,8 @@ components:
       title: Single Payment Submission Response
       description: The single payment submission response object.
       type: object
+      required:
+        - submissionId
       properties:
         submissionId:
           $ref: '#/components/schemas/SubmissionId'
@@ -2278,6 +2282,8 @@ components:
       title: Standing Order Submission Response
       description: The standing order submission response object.
       type: object
+      required:
+        - submissionId
       properties:
         submissionId:
           $ref: '#/components/schemas/SubmissionId'
@@ -2565,7 +2571,7 @@ components:
     agent:
       in: header
       name: User-Agent
-      description: Name and version of the of the Service User software.
+      description: Name and version of the Service User software.
       required: true
       schema:
         type: string
@@ -2624,18 +2630,18 @@ components:
       in: path
       name: eventSubscriptionId
       description: |
-        Unique identification as assigned by the API exposing party to uniquely identify the callback URL resource.
+        Unique identification as assigned by the API exposing party to uniquely identify the event subscription resource.
       required: true
       schema:
         type: string
         minLength: 1
         maxLength: 36
-        example: 7c5f40fc-1b29-4263-a2dd-e127a22a947
+        example: 7c5f40fc-1b29-4263-a2dd-e127a22a947f
     from_event_date_time:
       in: query
       name: from_event_date_time
       description: |
-        Returns only events from this timestamp onwards.
+        Returns only events from this timestamp onwards. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
       schema:
         type: string
         format: date-time
@@ -2697,11 +2703,6 @@ components:
       description: Response language - always en.
       schema:
         type: string
-    Location:
-      description: Location (URI-reference) of the submitted message. The relative path shall be returned as URI-reference.
-      schema:
-        type: string
-        example: /single-payments/618d4ac6e8a64e3d9f26aa3d8c4f323e
     X-Correlation-ID:
       description: Service User defined ID from request to correlate HTTP requests between a Service User and a Service Provider.
       schema:

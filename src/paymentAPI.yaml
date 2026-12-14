@@ -16,7 +16,7 @@ info:
 
     Submission status is reported on group level for the overall submission and on instruction level for individual payments.
     The applicable status values, report levels and possible status sequences are defined in the SPS Implementation Guidelines for
-    Status Report, in particular Annex B (Status sequences of pain.002).
+    Status Report, in particular Annex A (Status sequences of pain.002).
 
     This specification uses schema definitions from the Common Data Model v1.2.1.
   termsOfService: Tbd
@@ -55,7 +55,6 @@ tags:
   - name: event notification aggregated polling
     description: |
       Aggregated polling operations in the context of Service User authentication, used for catch-up retrieval of event notifications.
-      Consists of an optional search step to identify subscriptions with pending events, followed by retrieval of the actual notifications.
 security:
   - OAuth2:
       - read
@@ -144,8 +143,6 @@ paths:
         '201':
           description: Standing order created.
           headers:
-            Location:
-              $ref: ./components/headers/Location.yaml
             X-Correlation-ID:
               $ref: ./components/headers/X-Correlation-ID.yaml
           content:
@@ -396,8 +393,6 @@ paths:
         '201':
           description: Payment request created.
           headers:
-            Location:
-              $ref: ./components/headers/Location.yaml
             X-Correlation-ID:
               $ref: ./components/headers/X-Correlation-ID.yaml
           content:
@@ -605,8 +600,6 @@ paths:
         '201':
           description: Single payment request created.
           headers:
-            Location:
-              $ref: ./components/headers/Location.yaml
             X-Correlation-ID:
               $ref: ./components/headers/X-Correlation-ID.yaml
           content:
@@ -778,8 +771,8 @@ paths:
     post:
       tags:
         - iso20022
-      summary: Submit a ISO20022 XML payment instruction (pain.001)
-      description: Submit a ISO20022 XML payment instruction (pain.001) according to the ISO20022 specification.
+      summary: Submit an ISO20022 XML payment instruction (pain.001)
+      description: Submit an ISO20022 XML payment instruction (pain.001) according to the ISO20022 specification.
       operationId: submitIso20022PaymentInstruction
       parameters:
         - $ref: ./components/parameters/header/authorization.yaml
@@ -801,8 +794,6 @@ paths:
         '201':
           description: Payment instruction created.
           headers:
-            Location:
-              $ref: ./components/headers/Location.yaml
             X-Correlation-ID:
               $ref: ./components/headers/X-Correlation-ID.yaml
           content:
@@ -833,7 +824,7 @@ paths:
     get:
       tags:
         - iso20022
-      summary: Get a ISO20022 XML payment instruction (pain.001)
+      summary: Get an ISO20022 XML payment instruction (pain.001)
       description: Get a specific ISO20022 XML payment instruction (pain.001).
       operationId: getIso20022PaymentInstruction
       parameters:
@@ -879,7 +870,7 @@ paths:
     delete:
       tags:
         - iso20022
-      summary: Delete a ISO20022 XML payment instruction (pain.001)
+      summary: Delete an ISO20022 XML payment instruction (pain.001)
       description: Delete a specific ISO20022 XML payment instruction (pain.001).
       operationId: deleteIso20022PaymentInstruction
       parameters:
@@ -1072,6 +1063,8 @@ paths:
           $ref: ./components/responses/standard500.yaml
         '501':
           $ref: ./components/responses/standard501.yaml
+        '502':
+          $ref: ./components/responses/standard502.yaml
         '503':
           $ref: ./components/responses/standard503.yaml
         '504':
@@ -1287,7 +1280,7 @@ paths:
           headers:
             X-Correlation-ID:
               $ref: ./components/headers/X-Correlation-ID.yaml
-            X-nextCursor:
+            X-Next-Cursor:
               $ref: ./components/headers/X-Next-Cursor.yaml
           content:
             application/json:
