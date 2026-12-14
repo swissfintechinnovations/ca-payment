@@ -4,5 +4,5 @@ schema:
   type: string
   format: date-time
 description: |
-    Returns only events from this timestamp onwards.
+    Returns only events from this timestamp onwards. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
 example: '2022-10-26T07:58:30.996+01:00'

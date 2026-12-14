@@ -27,9 +27,9 @@ properties:
     description: |
       The resourceLink is an absolute or relative URL reference to the specific resource or object that triggered the webhook event.
       This link provides immediate access to the full details of the affected item in the source system.
-    example: /consents
+    example: /accounts
   creationDateTime:
     type: string
     format: date-time
-    description: Timestamp of the creation of the event notification.
-    example: 2022-10-26T07:58:30.996+0100
+    description: Timestamp of the creation of the event notification. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
+    example: '2022-10-26T07:58:30.996+01:00'

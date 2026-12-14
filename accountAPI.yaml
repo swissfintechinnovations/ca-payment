@@ -30,7 +30,6 @@ tags:
   - name: event notification aggregated polling
     description: |
       Aggregated polling operations in the context of Service User authentication, used for catch-up retrieval of event notifications.
-      Consists of an optional search step to identify subscriptions with pending events, followed by retrieval of the actual notifications.
 security:
   - OAuth2:
       - read
@@ -806,7 +805,7 @@ paths:
           headers:
             X-Correlation-ID:
               $ref: '#/components/headers/X-Correlation-ID'
-            X-nextCursor:
+            X-Next-Cursor:
               $ref: '#/components/headers/X-Next-Cursor'
           content:
             application/json:
@@ -1461,7 +1460,7 @@ components:
       example: '2018-04-13'
     DateTime:
       title: Shared date-time
-      description: The date and time formatted as YYYY-MM-DDTHH:mm:ssZ.
+      description: DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
       type: string
       format: date-time
       example: '2018-04-13T11:11:11Z'
@@ -1502,8 +1501,8 @@ components:
         creationDateTime:
           type: string
           format: date-time
-          description: Timestamp of the creation of the event notification.
-          example: 2022-10-26T07:58:30.996+0100
+          description: Timestamp of the creation of the event notification. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
+          example: '2022-10-26T07:58:30.996+01:00'
         version:
           type: string
           description: Version of the notification schema.
@@ -1521,10 +1520,11 @@ components:
             $ref: '#/components/schemas/EventType'
         callbackUrl:
           type: string
+          format: uri
           description: |
-            Endpoint provided by the client (subscriber) where the server (publisher)
-            can send asynchronous event notifications.
-          example: https://ttp.com/API/notifications/
+            URL of the Service User endpoint to which the Service Provider pushes the event notifications.
+            Depending on the setup, the target URL can also be defined outside of this API, in which case this field is not used.
+          example: https://service-user.example.com/notifications
         id:
           type: string
           description: Unique and unambiguous identification (i.e. UUID) of the event subscription.
@@ -1981,18 +1981,18 @@ components:
       in: path
       name: eventSubscriptionId
       description: |
-        Unique identification as assigned by the API exposing party to uniquely identify the callback URL resource.
+        Unique identification as assigned by the API exposing party to uniquely identify the event subscription resource.
       required: true
       schema:
         type: string
         minLength: 1
         maxLength: 36
-        example: 7c5f40fc-1b29-4263-a2dd-e127a22a947
+        example: 7c5f40fc-1b29-4263-a2dd-e127a22a947f
     from_event_date_time:
       in: query
       name: from_event_date_time
       description: |
-        Returns only events from this timestamp onwards.
+        Returns only events from this timestamp onwards. DateTime according to ISO 8601, including the UTC indicator 'Z' or an offset.
       schema:
         type: string
         format: date-time
